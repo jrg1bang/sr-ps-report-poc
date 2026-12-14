@@ -135,6 +135,28 @@
   .poc-note p { margin: 6px 0 0; }
   .poc-note code { background: rgba(0,0,0,.07); padding: 1px 4px; border-radius: 3px; }
 
+  /* Rapport-modal */
+  dialog.report-modal {
+    width: min(1000px, 94vw); height: 90vh; max-height: 90vh;
+    padding: 0; border: 2px solid var(--ink); border-radius: 0;
+    display: none; flex-direction: column; background: #fff;
+  }
+  dialog.report-modal[open] { display: flex; }
+  dialog.report-modal::backdrop { background: rgba(10,15,15,.6); }
+  .report-modal header {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 12px 16px; background: var(--teal); border-bottom: 2px solid var(--ink);
+  }
+  .report-modal h2 { margin: 0; font-size: 16px; flex: 1; min-width: 200px; }
+  .report-modal .btn {
+    font: inherit; font-size: 13px; text-decoration: none; cursor: pointer;
+    background: var(--accent); border: 2px solid var(--ink); padding: 6px 12px; color: var(--ink);
+  }
+  .report-modal .btn.ghost { background: #fff; }
+  .report-modal .btn:hover { background: #fcd06a; }
+  .report-modal iframe { flex: 1; width: 100%; border: 0; background: #f5f5f5; }
+  body.modal-open { overflow: hidden; }
+
   /* Debug-ruta */
   .debug {
     position: fixed; right: 12px; bottom: 12px; z-index: 50;
@@ -242,7 +264,7 @@
     </div>
   </section>
 
-  <a class="cta" href="#" target="_blank" rel="noopener">SE HELA RAPPORTEN ↗</a>
+  <a class="cta" href="rapport.html" target="_blank" rel="noopener" data-report-modal>SE HELA RAPPORTEN</a>
 
   <!-- ============ NEOBOX-EMBED ============ -->
   <section class="embed-section" aria-label="AI-sök i rapporten">
@@ -253,10 +275,10 @@
   </section>
   <!-- ====================================== -->
 
-  <aside class="poc-note" aria-label="POC-kommentar">
-    <strong class="tag">POC-kommentar</strong><strong>Rapporten saknar just nu ankare.</strong>
-    <p>Svaren i Neobox hänvisar till sidnummer i klartext, t.ex. <code>(p. 213)</code>, men HTML-versionen av public service-redovisningen har varken id:n, sidnummer eller sidbrytningar. Därför går det i dag inte att länka från ett svar till rätt ställe i rapporten, eller visa utdrag ur det stycke som det hänvisas till.</p>
-    <p>Möjliga vägar: ge rubriker och stycken id:n eller sidankare (t.ex. <code>#sida-213</code>) när rapporten exporteras, länka till PDF:en med <code>#page=213</code>, eller använda textfragment (<code>#:~:text=…</code>) som markerar citerad text.</p>
+  <aside class="poc-note" aria-label="POC note" lang="en">
+    <strong class="tag">POC note</strong><strong>The report currently has no anchors.</strong>
+    <p>Neobox answers cite page numbers as plain text, e.g. <code>(p. 213)</code>, but the HTML version of the public service report has no IDs, page numbers or page breaks. As a result, it is not yet possible to link from an answer to the right place in the report, or to show an excerpt of the cited paragraph.</p>
+    <p>Possible approaches: add IDs or page anchors to headings and paragraphs (e.g. <code>#page-213</code>) when the report is exported, link to the PDF with <code>#page=213</code>, or use text fragments (<code>#:~:text=…</code>) to highlight the cited text.</p>
   </aside>
 </div>
 
@@ -297,6 +319,36 @@
     </div>
   </section>
 </footer>
+
+
+<!-- Modal med rapporten -->
+<dialog class="report-modal" id="report-modal" aria-labelledby="report-modal-title">
+  <header>
+    <h2 id="report-modal-title">Sveriges Radios public service-redovisning 2025</h2>
+    <a class="btn" href="rapport.html" download="sveriges-radios-public-service-redovisning-2025.html">Ladda ner ↓</a>
+    <a class="btn ghost" href="rapport.html" target="_blank" rel="noopener">Öppna i ny flik ↗</a>
+    <button type="button" class="btn ghost" data-close aria-label="Stäng">Stäng ✕</button>
+  </header>
+  <iframe title="Public service-redovisningen 2025" data-src="rapport.html"></iframe>
+</dialog>
+
+<script>
+  (function () {
+    var dlg = document.getElementById('report-modal');
+    if (!dlg || typeof dlg.showModal !== 'function') return; // utan stöd: länken öppnar i ny flik
+    var frame = dlg.querySelector('iframe');
+    function open(e) {
+      e.preventDefault();
+      if (!frame.src) frame.src = frame.dataset.src; // ladda rapporten först vid första öppning
+      dlg.showModal();
+      document.body.classList.add('modal-open');
+    }
+    document.querySelectorAll('[data-report-modal]').forEach(function (a) { a.addEventListener('click', open); });
+    dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); // klick på bakgrunden
+    dlg.addEventListener('close', function () { document.body.classList.remove('modal-open'); });
+  })();
+</script>
 
 <!-- Debug-panel för POC: visar iframe-höjd och postMessage-händelser -->
 <div class="debug" id="debug">
