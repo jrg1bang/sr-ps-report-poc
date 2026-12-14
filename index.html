@@ -106,13 +106,11 @@
     width: 75%;
     margin: 48px auto 56px;
   }
-  /* Neobox-scriptet ersätter .neobox-diven med en iframe som är
-     position:absolute; inset:0; height:100% – den fyller alltså sin förälder.
-     Därför måste behållaren ha en uttalad höjd. */
+  /* neobox-sr-resize.js ersätter .neobox-diven med en iframe i normalt flöde
+     och sätter dess höjd utifrån EBUNeoBoxHeight-meddelanden (aldrig under min_height).
+     Behållaren ska därför INTE ha någon fast höjd. */
   .embed-frame {
     position: relative; border: 2px solid var(--ink);
-    height: clamp(560px, 85vh, 900px);
-    transition: height .25s ease;
   }
   .embed-label {
     position: absolute; top: -11px; left: 16px; background: #fff; padding: 0 8px;
@@ -398,24 +396,10 @@
 </script>
 
 
-<script>
-  // Valfri dynamisk höjd: neobox-sr.js hanterar i dag inte resize själv.
-  // Om iframen skickar en höjd via postMessage (t.ex. {height: 1234}) anpassar vi behållaren,
-  // men aldrig lägre än min-höjden. Annars gäller CSS-höjden ovan.
-  (function () {
-    var MIN = 560, MAX = 2400;
-    var frame = document.querySelector('.embed-frame');
-    window.addEventListener('message', function (e) {
-      if (!/\.neobox\.ebu\.io$/.test(new URL(e.origin).hostname)) return;
-      var d = e.data || {};
-      var h = Number(d.height || d.frameHeight || (d.data && d.data.height));
-      if (h > 0) frame.style.height = Math.min(MAX, Math.max(MIN, Math.ceil(h))) + 'px';
-    });
-  })();
-</script>
 
-<!-- Neobox-script, exakt enligt instruktion (med en extra onerror för debug) -->
-<script>(function (j, c) {var s = function (o) {var t = document.createElement('script');for (var p in o) {t[p] = o[p];};return t;};var p = s({src: j, defer: true, async: true, onload: c, onerror: function(){window.__neoboxLoaded&&window.__neoboxLoaded(false);}});var i = document.getElementsByTagName('script')[0];i.parentNode.insertBefore(p, i);})('https://sr.neobox.ebu.io/neobox-sr.js', ScriptLoaded);function ScriptLoaded() {window.__neoboxLoaded&&window.__neoboxLoaded(true);NeoBox();}</script>
+
+<!-- Neobox-script (resize-versionen från EBU), med en extra onerror för debug -->
+<script>(function (j, c) {var s = function (o) {var t = document.createElement('script');for (var p in o) {t[p] = o[p];};return t;};var p = s({src: j, defer: true, async: true, onload: c, onerror: function(){window.__neoboxLoaded&&window.__neoboxLoaded(false);}});var i = document.getElementsByTagName('script')[0];i.parentNode.insertBefore(p, i);})('https://sr.neobox.ebu.io/neobox-sr-resize.js', ScriptLoaded);function ScriptLoaded() {window.__neoboxLoaded&&window.__neoboxLoaded(true);NeoBox();}</script>
 
 </body>
 </html>
