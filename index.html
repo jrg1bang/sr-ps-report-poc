@@ -101,7 +101,11 @@
   .cta:hover { background: #fcd06a; }
 
   /* Neobox embed */
-  .embed-section { margin: 48px auto 56px; }
+  /* 70 % av skärmbredden, centrerad – bryter sig ut ur .wrap (max 1000px) */
+  .embed-section {
+    width: 70vw;
+    margin: 48px 0 56px calc(50% - 35vw);
+  }
   /* Neobox-scriptet ersätter .neobox-diven med en iframe som är
      position:absolute; inset:0; height:100% – den fyller alltså sin förälder.
      Därför måste behållaren ha en uttalad höjd. */
@@ -116,6 +120,20 @@
     z-index: 2;
   }
   .neobox iframe { display: block; width: 100%; border: 0; }
+
+  /* POC-kommentar (post-it, som i skissen) */
+  .poc-note {
+    width: 70vw; margin: -32px 0 56px calc(50% - 35vw);
+    background: #fff27a; border-left: 6px solid #e6c200;
+    padding: 16px 20px; font-size: 14px; color: #3a3500;
+    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  }
+  .poc-note strong.tag {
+    display: inline-block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    background: #3a3500; color: #fff27a; padding: 2px 6px; margin-right: 8px; border-radius: 2px;
+  }
+  .poc-note p { margin: 6px 0 0; }
+  .poc-note code { background: rgba(0,0,0,.07); padding: 1px 4px; border-radius: 3px; }
 
   /* Debug-ruta */
   .debug {
@@ -155,6 +173,8 @@
     .panel-row { grid-template-columns: 1fr; }
     .hero h1 { margin: 0 0 32px 24px; }
     .footer-black .cols { grid-template-columns: 1fr; }
+    .embed-section { width: auto; margin-left: 0; }
+    .poc-note { width: auto; margin-left: 0; }
   }
 </style>
 </head>
@@ -232,6 +252,12 @@
     </div>
   </section>
   <!-- ====================================== -->
+
+  <aside class="poc-note" aria-label="POC-kommentar">
+    <strong class="tag">POC-kommentar</strong><strong>Rapporten saknar just nu ankare.</strong>
+    <p>Svaren i Neobox hänvisar till sidnummer i klartext, t.ex. <code>(p. 213)</code>, men HTML-versionen av public service-redovisningen har varken id:n, sidnummer eller sidbrytningar. Därför går det i dag inte att länka från ett svar till rätt ställe i rapporten, eller visa utdrag ur det stycke som det hänvisas till.</p>
+    <p>Möjliga vägar: ge rubriker och stycken id:n eller sidankare (t.ex. <code>#sida-213</code>) när rapporten exporteras, länka till PDF:en med <code>#page=213</code>, eller använda textfragment (<code>#:~:text=…</code>) som markerar citerad text.</p>
+  </aside>
 </div>
 
 <footer>
