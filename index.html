@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Förtroendet – POC med Neobox-embed</title>
+<!-- POC: håll sidan borta från sökmotorer, arkiv och förhandsvisningar -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>Public service-redovisningen – POC med Neobox-embed</title>
 <style>
   :root {
     --teal: #9cbfc3;
@@ -71,6 +76,8 @@
   .panel-row + .panel-row { margin-top: 32px; padding-top: 28px; border-top: 1px solid rgba(0,0,0,.08); }
   .panel h2 { font-size: 18px; margin: 0 0 8px; }
   .panel p { margin: 0; font-size: 14px; color: #263234; }
+  .panel p + p { margin-top: 10px; }
+  .panel p.lead { font-size: 16px; font-weight: 600; color: var(--ink); }
   .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .stat-top { display: flex; align-items: center; gap: 10px; }
   .stat-icon {
@@ -167,14 +174,14 @@
   </header>
 
   <section class="hero" aria-label="Sidhuvud">
-    <h1>Förtroendet</h1>
+    <h1>Public service-redovisningen</h1>
   </section>
 
   <section class="panel">
     <div class="panel-row">
       <div>
-        <h2>Förtroendet för Sveriges Radio</h2>
-        <p>Under 2025 nådde Sveriges Radio 7,2 miljoner lyssnare under en genomsnittlig vecka. Mätningen gäller personer över 9 år som lyssnade linjärt eller on demand. Förtroendet för Sveriges Radio ligger enligt den senaste SOM-mätningen i mars 2026 på 70 procent.</p>
+        <p class="lead">I public service-redovisningen finns fakta om hur vi bedriver vår verksamhet och hur vi lever upp till de villkor som finns i sändningstillstånd och medelsvillkor.</p>
+        <p>En gång om året lämnar vi på Sveriges Radio, liksom SVT och UR, in en public service-redovisning till granskningsnämnden vid Mediemyndigheten. I den beskrivs hur Sveriges Radio arbetat utifrån medelsvillkoren och sändningstillståndet, som beslutats av riksdagen.</p>
       </div>
       <div class="stats">
         <div class="stat">
