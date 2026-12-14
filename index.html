@@ -276,9 +276,9 @@
   <!-- ====================================== -->
 
   <aside class="poc-note" aria-label="POC note" lang="en">
-    <strong class="tag">POC note</strong><strong>The report currently has no anchors.</strong>
-    <p>Neobox answers cite page numbers as plain text, e.g. <code>(p. 213)</code>, but the HTML version of the public service report has no IDs, page numbers or page breaks. As a result, it is not yet possible to link from an answer to the right place in the report, or to show an excerpt of the cited paragraph.</p>
-    <p>Possible approaches: add IDs or page anchors to headings and paragraphs (e.g. <code>#page-213</code>) when the report is exported, link to the PDF with <code>#page=213</code>, or use text fragments (<code>#:~:text=…</code>) to highlight the cited text.</p>
+    <strong class="tag">POC note</strong><strong>The original report HTML has no anchors.</strong>
+    <p>Neobox answers cite page numbers as plain text, e.g. <code>(p. 213)</code>, but the exported HTML of the public service report has no IDs, page numbers or page breaks. Answers therefore cannot yet link to the exact place in the report, or show an excerpt of the cited paragraph.</p>
+    <p>In this POC, the report copy has been given heading IDs (e.g. <code>rapport.html#avsnitt-7-2</code>), and page links such as <code>rapport.html#sida-213</code> jump to the start of the section containing that page, based on the table of contents. For exact paragraph links, page anchors are needed in the export – or links to the PDF with <code>#page=213</code>, or text fragments (<code>#:~:text=…</code>).</p>
   </aside>
 </div>
 
