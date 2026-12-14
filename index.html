@@ -102,13 +102,18 @@
 
   /* Neobox embed */
   .embed-section { margin: 48px auto 56px; }
+  /* Neobox-scriptet ersätter .neobox-diven med en iframe som är
+     position:absolute; inset:0; height:100% – den fyller alltså sin förälder.
+     Därför måste behållaren ha en uttalad höjd. */
   .embed-frame {
-    position: relative; border: 2px solid var(--ink); padding: 24px;
-    min-height: 240px;
+    position: relative; border: 2px solid var(--ink);
+    height: clamp(560px, 85vh, 900px);
+    transition: height .25s ease;
   }
   .embed-label {
     position: absolute; top: -11px; left: 16px; background: #fff; padding: 0 8px;
     font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #666;
+    z-index: 2;
   }
   .neobox iframe { display: block; width: 100%; border: 0; }
 
@@ -293,7 +298,7 @@
       try { d = typeof d === 'string' ? d : JSON.stringify(d); } catch (_) { d = String(d); }
       $('dbg-last').textContent = (e.origin || '?').replace(/^https?:\/\//, '') + ' → ' + String(d).slice(0, 80);
     });
-    var host = document.querySelector('.neobox');
+    var host = document.querySelector('.embed-frame'); // .neobox ersätts av iframen, så vi bevakar föräldern
     var watched = null;
     var ro = 'ResizeObserver' in window ? new ResizeObserver(function () {
       if (watched) $('dbg-height').textContent = Math.round(watched.getBoundingClientRect().height) + ' px';
@@ -312,6 +317,23 @@
       this.textContent = d.classList.contains('collapsed') ? 'Visa' : 'Dölj';
     };
     window.__neoboxLoaded = function (ok) { $('dbg-script').textContent = ok ? 'laddat ✓' : 'fel vid laddning ✗'; };
+  })();
+</script>
+
+
+<script>
+  // Valfri dynamisk höjd: neobox-sr.js hanterar i dag inte resize själv.
+  // Om iframen skickar en höjd via postMessage (t.ex. {height: 1234}) anpassar vi behållaren,
+  // men aldrig lägre än min-höjden. Annars gäller CSS-höjden ovan.
+  (function () {
+    var MIN = 560, MAX = 2400;
+    var frame = document.querySelector('.embed-frame');
+    window.addEventListener('message', function (e) {
+      if (!/\.neobox\.ebu\.io$/.test(new URL(e.origin).hostname)) return;
+      var d = e.data || {};
+      var h = Number(d.height || d.frameHeight || (d.data && d.data.height));
+      if (h > 0) frame.style.height = Math.min(MAX, Math.max(MIN, Math.ceil(h))) + 'px';
+    });
   })();
 </script>
 
