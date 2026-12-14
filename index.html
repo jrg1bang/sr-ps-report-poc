@@ -101,10 +101,10 @@
   .cta:hover { background: #fcd06a; }
 
   /* Neobox embed */
-  /* 70 % av skärmbredden, centrerad – bryter sig ut ur .wrap (max 1000px) */
+  /* 75 % av mittkolumnen (.wrap), centrerad */
   .embed-section {
-    width: 70vw;
-    margin: 48px 0 56px calc(50% - 35vw);
+    width: 75%;
+    margin: 48px auto 56px;
   }
   /* Neobox-scriptet ersätter .neobox-diven med en iframe som är
      position:absolute; inset:0; height:100% – den fyller alltså sin förälder.
@@ -123,7 +123,7 @@
 
   /* POC-kommentar (post-it, som i skissen) */
   .poc-note {
-    width: 70vw; margin: -32px 0 56px calc(50% - 35vw);
+    width: 75%; margin: -32px auto 56px;
     background: #fff27a; border-left: 6px solid #e6c200;
     padding: 16px 20px; font-size: 14px; color: #3a3500;
     box-shadow: 0 2px 6px rgba(0,0,0,.08);
@@ -195,8 +195,7 @@
     .panel-row { grid-template-columns: 1fr; }
     .hero h1 { margin: 0 0 32px 24px; }
     .footer-black .cols { grid-template-columns: 1fr; }
-    .embed-section { width: auto; margin-left: 0; }
-    .poc-note { width: auto; margin-left: 0; }
+    .embed-section, .poc-note { width: auto; }
   }
 </style>
 </head>
